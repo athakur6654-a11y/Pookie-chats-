@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Hello, World!</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+      <h1 class="title">Hello World!</h1>
+      <p id="currentTime"></p>
+      <script src="script.js"></script>
+  </body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💕 Forever Together</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+  
+  body {
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .container {
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.3);
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    height: 85vh;
+    max-height: 700px;
+  }
+
+  .header {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header h1 { font-size: 1.5rem; margin-bottom: 5px; }
+  .header p { font-size: 0.85rem; opacity: 0.9; }
+
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 5px;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  /* Auth Screen */
+  .auth-screen {
+    flex: 1;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .auth-screen h2 {
+    text-align: center;
+    color: #c44569;
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+  }
+
+  .input-group {
+    margin-bottom: 15px;
+  }
+
+  .input-group label {
+    display: block;
+    color: #666;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #ffe0ec;
+    border-radius: 12px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    outline: none;
+  }
+
+  .input-group input:focus {
+    border-color: #ff6b9d;
+    box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+  }
+
+  .btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 107, 157, 0.4);
+  }
+
+  .btn-secondary {
+    background: #fff0f5;
+    color: #c44569;
+    border: 2px solid #ffd6e5;
+  }
+
+  .btn-secondary:hover { background: #ffe0ec; }
+
+  .error {
+    color: #e63946;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px;
+    background: #ffe0e0;
+    border-radius: 8px;
+    display: none;
+  }
+
+  .error.show { display: block; }
+
+  /* Chat Screen */
+  .chat-screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-screen.active { display: flex; }
+
+  .chat-box {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+    background: #fff8fb;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .chat-box::-webkit-scrollbar { width: 6px; }
+  .chat-box::-webkit-scrollbar-thumb { background: #ffc2d6; border-radius: 10px; }
+
+  .message {
+    max-width: 75%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    word-wrap: break-word;
+    animation: slideIn 0.3s ease;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.me {
+    align-self: flex-end;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+
+  .message.them {
+    align-self: flex-start;
+    background: white;
+    color: #333;
+    border: 1px solid #ffe0ec;
+    border-bottom-left-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .message .sender {
+    font-size: 0.7rem;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 2px;
+  }
+
+  .message .time {
+    font-size: 0.65rem;
+    opacity: 0.7;
+    margin-top: 4px;
+    text-align: right;
+  }
+
+  .typing-indicator {
+    padding: 8px 20px;
+    font-size: 0.8rem;
+    color: #c44569;
+    font-style: italic;
+    display: none;
+  }
+
+  .typing-indicator.show { display: block; }
+
+  .input-area {
+    display: flex;
+    padding: 15px;
+    background: white;
+    border-top: 1px solid #ffe0ec;
+    gap: 8px;
+  }
+
+  .input-area input {
+    flex: 1;
+    padding: 12px 15px;
+    border: 2px solid #ffe0ec;
+    border-radius: 25px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .input-area input:focus { border-color: #ff6b9d; }
+
+  .send-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff6b9d, #c44569);
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 107, 157, 0.4);
+  }
+
+  .send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .partner-status {
+    text-align: center;
+    padding: 8px;
+    font-size: 0.8rem;
+    color: #c44569;
+    background: #fff0f5;
+    border-bottom: 1px solid #ffe0ec;
+    display: none;
+  }
+
+  .partner-status.show { display: block; }
+
+  .code-display {
+    background: #fff0f5;
+    padding: 10px;
+    border-radius: 10px;
+    margin-top: 15px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #c44569;
+    font-weight: 600;
+  }
+
+  .code-display strong {
+    font-size: 1.2rem;
+    color: #ff6b9d;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="header">
+    <h1>💕 Forever Together</h1>
+    <p><span class="status-dot"></span>Private Chat Room</p>
+  </div>
+
+  <!-- AUTH SCREEN -->
+  <div class="auth-screen" id="authScreen">
+    <h2>Apna Room Join Karo 🥰</h2>
+
+    <div class="input-group">
+      <label>👤 Apna Naam</label>
+      <input type="text" id="username" placeholder="e.g. Rahul / Priya">
+    </div>
+
+    <div class="input-group">
+      <label>🔑 Room Code</label>
+      <input type="text" id="roomCode" placeholder="Koi bhi code (jaise: 143, love, 1234)">
+    </div>
+
+    <button class="btn btn-primary" onclick="createRoom()">✨ Room Create Karo</button>
+    <button class="btn btn-secondary" onclick="joinRoom()">💌 Room Join Karo</button>
+
+    <div class="error" id="errorMsg"></div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div class="chat-screen" id="chatScreen">
+    <div class="partner-status" id="partnerStatus"></div>
+    <div class="chat-box" id="chatBox"></div>
+    <div class="typing-indicator" id="typingIndicator">💬 Someone is typing...</div>
+    <div class="input-area">
+      <input type="text" id="messageInput" placeholder="Message likho..." onkeypress="if(event.key==='Enter') sendMessage()">
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  let myUsername = '';
+  let myRoomCode = '';
+
+  // Show error
+  function showError(msg) {
+    const el = document.getElementById('errorMsg');
+    el.textContent = msg;
+    el.classList.add('show');
+    setTimeout(() => el.classList.remove('show'), 4000);
+  }
+
+  // Create Room
+  function createRoom() {
+    const username = document.getElementById('username').value.trim();
+    const code = document.getElementById('roomCode').value.trim();
+
+    if (!username || !code) return showError('Naam aur code dono bharo');
+
+    socket.emit('create-room', { code, username }, (res) => {
+      if (res.error) return showError(res.error);
+      myUsername = username;
+      myRoomCode = code;
+      enterChat();
+      setPartnerStatus('Waiting for your partner... 💕');
+    });
+  }
+
+  // Join Room
+  function joinRoom() {
+    const username = document.getElementById('username').value.trim();
+    const code = document.getElementById('roomCode').value.trim();
+
+    if (!username || !code) return showError('Naam aur code dono bharo');
+
+    socket.emit('join-room', { code, username }, (res) => {
+      if (res.error) return showError(res.error);
+      myUsername = username;
+      myRoomCode = code;
+      enterChat();
+      setPartnerStatus('Connected with your partner 💖');
+
+      // Load old messages
+      res.messages.forEach(msg => addMessage(msg, msg.username === myUsername ? 'me' : 'them'));
+    });
+  }
+
+  function enterChat() {
+    document.getElementById('authScreen').style.display = 'none';
+    document.getElementById('chatScreen').classList.add('active');
+    document.getElementById('messageInput').focus();
+  }
+
+  function setPartnerStatus(text) {
+    const el = document.getElementById('partnerStatus');
+    el.textContent = text;
+    el.classList.add('show');
+  }
+
+  function addMessage(data, type) {
+    const box = document.getElementById('chatBox');
+    const div = document.createElement('div');
+    div.className = `message ${type}`;
+    div.innerHTML = `
+      <div class="sender">${type === 'me' ? 'You' : data.username}</div>
+      <div>${escapeHtml(data.message)}</div>
+      <div class="time">${data.time}</div>
+    `;
+    box.appendChild(div);
+    box.scrollTop = box.scrollHeight;
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  // Send Message
+  function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    if (!message) return;
+
+    socket.emit('send-message', { message });
+    input.value = '';
+    socket.emit('stop-typing');
+  }
+
+  // Typing
+  let typingTimeout;
+  document.getElementById('messageInput').addEventListener('input', () => {
+    socket.emit('typing');
+    clearTimeout(typingTimeout);
+    typingTimeout = setTimeout(() => socket.emit('stop-typing'), 1500);
+  });
+
+  // Socket events
+  socket.on('receive-message', (data) => {
+    addMessage(data, data.username === myUsername ? 'me' : 'them');
+  });
+
+  socket.on('partner-joined', ({ username }) => {
+    setPartnerStatus(`${username} joined! 💕`);
+  });
+
+  socket.on('partner-left', () => {
+    setPartnerStatus('Partner chala gaya 😢');
+  });
+
+  socket.on('partner-typing', () => {
+    document.getElementById('typingIndicator').classList.add('show');
+  });
+
+  socket.on('partner-stop-typing', () => {
+    document.getElementById('typingIndicator').classList.remove('show');
+  });
+</script>
+</body>
+</html>
